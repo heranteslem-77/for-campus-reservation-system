@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Reservation Management System</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>CampusSpace</h1>
+            <p>Campus Reservation Management System</p>
+
+            <h2>Welcome</h2>
+            <p>Select how you want to enter</p>
+
+            <button onclick="enterAsStudent()" class="student-btn">
+                Continue as Student
+            </button>
+
+            <hr>
+
+            <h3>Teacher Login</h3>
+            <form id="teacherLoginForm">
+                <input type="text" id="username"
+                       placeholder="Teacher username" required>
+
+                <input type="password" id="password"
+                       placeholder="Password" required>
+
+                <button type="submit">Login as Teacher</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+
+            <small>Demo teacher: teacher / 1234</small>
+        </div>
+    </section>
+
+    <!-- MAIN WEBSITE -->
+    <div id="mainWebsite" class="hidden">
+
+        <header>
+            <div>
+                <h1>CampusSpace</h1>
+                <p>Campus Reservation Management System</p>
+            </div>
+
+            <div class="header-right">
+                <span id="userRole"></span>
+                <button onclick="logout()" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <nav>
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('rooms')">Classrooms</button>
+            <button onclick="showSection('announcements')">Exam Updates</button>
+            <button id="reservationNav"
+                    onclick="showSection('reservation')"
+                    class="hidden">
+                Reserve Room
+            </button>
+            <button id="myReservationsNav"
+                    onclick="showSection('myReservations')"
+                    class="hidden">
+                My Reservations
+            </button>
+        </nav>
+
+        <main>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page-section">
+                <h2>Campus Dashboard</h2>
+                <p>View the current classroom situation on campus.</p>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="totalRooms">0</h3>
+                        <p>Total Rooms</p>
+                    </div>
+                    <div class="stat-card available">
+                        <h3 id="availableRooms">0</h3>
+                        <p>Available</p>
+                    </div>
+                    <div class="stat-card occupied">
+                        <h3 id="occupiedRooms">0</h3>
+                        <p>Occupied</p>
+                    </div>
+                    <div class="stat-card reserved">
+                        <h3 id="reservedRooms">0</h3>
+                        <p>Reserved</p>
+                    </div>
+                </div>
+
+                <h3>Room Information</h3>
+                <p>
+                    Students can view room information.
+                    Only teachers can make reservations.
+                </p>
+            </section>
+
+            <!-- CLASSROOMS -->
+            <section id="rooms" class="page-section hidden">
+                <h2>Classroom and Laboratory Directory</h2>
+
+                <div class="filters">
+                    <select id="buildingFilter">
+                        <option value="all">All Buildings</option>
+                        <option value="Old Classroom">Old Classroom</option>
+                        <option value="New Classroom">New Classroom</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Reserved">Reserved</option>
+                    </select>
+
+                    <input type="text" id="roomSearch"
+                           placeholder="Search room...">
+                </div>
+
+                <div id="roomContainer" class="room-grid"></div>
+            </section>
+
+            <!-- EXAM ANNOUNCEMENTS -->
+            <section id="announcements" class="page-section hidden">
+                <h2>Exam and Campus Announcements</h2>
+
+                <div class="announcement">
+                    <h3>Exam Room Change</h3>
+                    <p><strong>Course:</strong> Internet Programming II</p>
+                    <p><strong>Year:</strong> IT 3rd Year</p>
+                    <p><strong>Previous Room:</strong> Class 13, Old Classroom</p>
+                    <p><strong>New Room:</strong> Class 8, New Classroom</p>
+                    <p><strong>Notice:</strong> Please check the new exam location.</p>
+                </div>
+            </section>
+
+            <!-- TEACHER RESERVATION -->
+            <section id="reservation" class="page-section hidden">
+                <h2>Reserve a Classroom or Laboratory</h2>
+                <p>Only logged-in teachers can use this section.</p>
+
+                <form id="reservationForm" class="reservation-form">
+
+                    <label>Building</label>
+                    <select id="reserveBuilding" required>
+                        <option value="">Select Building</option>
+                        <option value="Old Classroom">Old Classroom</option>
+                        <option value="New Classroom">New Classroom</option>
+                    </select>
+
+                    <label>Room</label>
+                    <select id="reserveRoom" required>
+                        <option value="">Select a room</option>
+                    </select>
+
+                    <label>Course or Purpose</label>
+                    <input type="text" id="course"
+                           placeholder="Example: Internet Programming"
+                           required>
+
+                    <label>Teacher Name</label>
+                    <input type="text" id="teacherName"
+                           placeholder="Enter your name" required>
+
+                    <label>Date</label>
+                    <input type="date" id="reserveDate" required>
+
+                    <label>Starting Time</label>
+                    <input type="time" id="startTime" required>
+
+                    <label>Ending Time</label>
+                    <input type="time" id="endTime" required>
+
+                    <button type="submit">Submit Reservation</button>
+                    <p id="reservationMessage" class="message"></p>
+                </form>
+            </section>
+
+            <!-- TEACHER RESERVATIONS -->
+            <section id="myReservations" class="page-section hidden">
+                <h2>My Reservations</h2>
+                <p>View and cancel your reservations.</p>
+                <div id="myReservationsList"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Campus Reservation Management System | CCRMS</p>
+            <p>Campus information for students and teachers</p>
+        </footer>
+    </div>
+
+    <!-- ROOM DETAILS MODAL -->
+    <div id="roomModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div id="roomDetails"></div>
+        </div>
+    </div>
+
+</body>
+</html>
