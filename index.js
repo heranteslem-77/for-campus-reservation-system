@@ -1,8 +1,3 @@
-
-// ======================================
-// 1. SAMPLE CLASSROOM AND LABORATORY DATA
-// ======================================
-
 const rooms = [
     { id: 1, name: "Class 1", building: "Old Classroom", type: "Classroom", status: "Available" },
     { id: 2, name: "Class 2", building: "Old Classroom", type: "Classroom", status: "Occupied", course: "Internet Programming II", teacher: "Mr. Daniel", endTime: "10:00" },

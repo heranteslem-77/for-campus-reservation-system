@@ -382,7 +382,6 @@ footer {
     .filters {
         flex-direction: column;
     }
-
     .filters input,
     .filters select {
         width: 100%;
